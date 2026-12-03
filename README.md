@@ -1,1 +1,3 @@
-# volunteer-day-site-anamasry
+# موقع اليوم العالمي للتطوع
+ملفات ثابتة بدون build. ارفع المجلد على GitHub ثم اربطه بـ Vercel (Framework: Other، بدون Build Command).
+افتح الموقع مرة واحدة بالنت قبل اليوم، وبعدها يشتغل أوفلاين. زر Space يبدأ/يوقف التايمر.
