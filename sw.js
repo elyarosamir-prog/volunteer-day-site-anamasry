@@ -1,4 +1,4 @@
-const C='vol-v3',A=['./','index.html','assets/three.min.js','assets/music.mp3','assets/logo.jpg','assets/badge.jpg','assets/pixelyaro.png',...['intro','chill','groove','tension','victory','warm'].map(x=>'assets/m_'+x+'.mp3')];
+const C='vol-v4',A=['./','index.html','assets/three.min.js','assets/music.mp3','assets/logo.jpg','assets/badge.jpg','assets/pixelyaro.png','assets/hands.png','assets/f-ar-400.woff2','assets/f-ar-800.woff2','assets/f-la-400.woff2','assets/f-la-800.woff2',...['intro','chill','groove','tension','victory','warm'].map(x=>'assets/m_'+x+'.mp3')];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 async function rng(q){const r=await caches.match(q.url);if(!r)return fetch(q);const b=await r.arrayBuffer(),m=/bytes=(\d+)-(\d*)/.exec(q.headers.get('range')),s=+m[1],e=m[2]?+m[2]:b.byteLength-1;return new Response(b.slice(s,e+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':`bytes ${s}-${e}/${b.byteLength}`}})}
