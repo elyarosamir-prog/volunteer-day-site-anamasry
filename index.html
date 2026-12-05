@@ -139,12 +139,12 @@ const ac=()=>AC||(AC=new(window.AudioContext||webkitAudioContext)());
 let MG;const mg=()=>{const c=ac();if(!MG){MG=c.createGain();MG.connect(c.destination)}MG.gain.value=Math.min(1,vv/.6)*duckd;return MG};
 function b(f,d,t=0,ty='sine',v=.2){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(mg());const s=c.currentTime+t;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}
 const snd={open:()=>[440,554,659,880,1108].forEach((f,i)=>b(f,.45,i*.15,'triangle')),tick:()=>b(900,.12,0,'square',.1),cd:()=>b(300,.5,0,'sawtooth',.15),win:()=>[523,659,784,1047,784,1047,1318].forEach((f,i)=>b(f,.6,i*.14,'triangle',.25))};
-const M=new Audio();M.loop=true;
+const M=new Audio();M.loop=true;const TG={song:.45,chill:.94,warm:.97},mv=()=>{M.volume=Math.min(1,vv*duckd*(TG[cur]||1))};
 const want=()=>!mus||vid?'':sel!='auto'?sel:view=='home'?'intro':view=='teams'||view=='film'?'chill':view=='game'?G[S.g].trk:view=='break'?'chill':view=='hint'?'groove':view=='reveal'?(rv>0?'tension':'victory'):view=='board'?'groove':view=='end'?(ph=='count'?'tension':ph=='rev'?(ri>=RV().length-1?'victory':'groove'):ph=='final'?'victory':'warm'):'victory';
-function bg(){const w=want();if(w==cur)return;cur=w;if(!w){M.pause();return}M.src=w=='song'?'assets/music.mp3':`assets/m_${w}.mp3`;M.volume=vv*duckd;M.play().catch(()=>{cur=''})}
-function vl(){vv=+$('#vol').value;M.volume=vv*duckd}
+function bg(){const w=want();if(w==cur)return;cur=w;if(!w){M.pause();return}M.src=w=='song'?'assets/music.mp3':`assets/m_${w}.mp3`;mv();M.play().catch(()=>{cur=''})}
+function vl(){vv=+$('#vol').value;mv()}
 function tm(){mus=!mus;$('#mb').textContent=mus?'🎵 موسيقى':'🔇 موسيقى';$('#mb').classList.toggle('on',!mus);bg()}
-function duck(){duckd=duckd==1?.25:1;M.volume=vv*duckd;$('#db').classList.toggle('on',duckd<1)}
+function duck(){duckd=duckd==1?.25:1;mv();$('#db').classList.toggle('on',duckd<1)}
 function td(){fx=!fx;$('#bg').style.display=fx?'':'none';$('#tb').classList.toggle('on',!fx)}
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 $('#ts').innerHTML=Object.entries(TR).map(([k,v])=>`<option value=${k}>${v}</option>`).join('');
